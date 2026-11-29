@@ -45,8 +45,8 @@ const CampaignFilm = forwardRef(function CampaignFilm({prepare, onActive}, ref) 
     el.volume = 1;
     flushSync(() => { setOpen(true); setNeedsPlay(false); onActive(true); });
     // Both calls stay in this click's activation; never await loading or a transition.
-    try { host.current.requestFullscreen?.().then(() => { if (active.current && document.fullscreenElement === host.current) enteredFullscreen.current = true; }).catch(() => {}); } catch { /* Viewport overlay is already visible. */ }
     el.play().catch(() => { if (active.current) setNeedsPlay(true); });
+    try { host.current.requestFullscreen?.().then(() => { if (active.current && document.fullscreenElement === host.current) enteredFullscreen.current = true; }).catch(() => {}); } catch { /* Viewport overlay is already visible. */ }
     closeButton.current.focus({preventScroll: true});
   }
   useImperativeHandle(ref, () => ({play}), []);
