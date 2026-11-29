@@ -4,6 +4,7 @@ import gsap from 'gsap';
 import {ScrollTrigger} from 'gsap/ScrollTrigger';
 import {flushSync} from 'react-dom';
 import './style.css';
+import CampaignFilm from './campaign-film.jsx';
 import {scenes,pitchBrief} from './scenes.js';
 gsap.registerPlugin(ScrollTrigger);
 const Modules=lazy(()=>import('./modules.jsx'));
@@ -15,7 +16,7 @@ const tiles=[['/icon','THE ICON','品牌設計','cutouts/closed'],['/unbox','UNB
 const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const internal=(p)=>p+location.search;
 export function Dots(){return <span className="dots" aria-hidden="true"><i/><i/><i/><i/></span>}
-function Home({go,config,active,orbit,setOrbit}){
+function Home({go,config,active,orbit,setOrbit,onWatch}){
  const stage=useRef(null), [progress,setProgress]=useState(0),[status,setStatus]=useState('idle'),[reset,setReset]=useState(0);
  useEffect(()=>{const ctx=gsap.context(()=>{const mm=gsap.matchMedia();mm.add('(prefers-reduced-motion: no-preference)',()=>{
  const track=ScrollTrigger.create({trigger:stage.current,start:'top top',end:'bottom bottom',onUpdate:s=>setProgress(s.progress)});
@@ -27,7 +28,7 @@ function Home({go,config,active,orbit,setOrbit}){
  <div className="hero-chrome"><span><b>CHUN HING®</b><br/>EST. 1967 / HONG KONG</span><span>SOCIAL SERIES / 001</span></div>
  <div className="hero-plate"><img className="hero-photo" style={{opacity:status==='ready'?0:undefined}} src={media('closed')} alt="銀色 PARTY BOX 概念效果圖，正面四圓視窗、黑提手及紙吊牌" fetchPriority="high"/>{active&&config.modelUrl&&<Suspense><Viewer url={config.modelUrl} yaw={config.modelYawDegrees} progress={progress} orbit={orbit} reset={reset} onStatus={setStatus}/></Suspense>}</div>
  <div className="hero-copy"><p className="kicker"><span/> SOCIAL SERIES / 001</p><h1>PARTY<br/>BOX<span>.</span></h1><p className="hero-zh">有聚會，就有振興。</p></div>
- <div className="hero-floor"><div><b>ALL-IN-ONE PORTABLE BBQ KIT</b><br/>4–6 PEOPLE <span className="orange">/</span> PRODUCT CONCEPT</div><a href="#explore">SCROLL TO EXPLORE ↓</a></div>
+ <div className="hero-floor"><div><b>ALL-IN-ONE PORTABLE BBQ KIT</b><br/>4–6 PEOPLE <span className="orange">/</span> PRODUCT CONCEPT</div><button className="watch-film" onClick={onWatch}>WATCH THE FILM ↗</button></div>
  {status==='ready'&&<div className="orbit-buttons">{orbit?<><button onClick={()=>setReset(n=>n+1)}>RESET VIEW</button><button onClick={()=>setOrbit(false)}>EXIT 360°</button></>:<button onClick={()=>setOrbit(true)}>EXPLORE 360°</button>}</div>}
  {status==='error'&&config.modelUrl&&<span className="model-fallback">3D 暫未載入 · 產品效果圖</span>}
  </div></section>
@@ -36,6 +37,7 @@ function Home({go,config,active,orbit,setOrbit}){
 }
 function App(){
  const [path,setPath]=useState(routes.includes(location.pathname)?location.pathname:'/'),[present,setPresent]=useState(false),[config,setConfig]=useState({}),[orbit,setOrbit]=useState(false),[revision,setRevision]=useState(0);
+ const campaignFilm=useRef(null), [filmOpen,setFilmOpen]=useState(false);
  const home=useRef(null), cloak=useRef(null),scroll=useRef(0),origin=useRef(null),originRect=useRef(null),animation=useRef(null),fromHome=useRef(0);
  const embed=new URLSearchParams(location.search).get('embed')==='1';
  const [activeScene,setActiveScene]=useState(''),[paused,setPaused]=useState(false);
@@ -151,7 +153,7 @@ function App(){
  const fullscreen=()=>{if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});else document.documentElement.requestFullscreen?.().catch(()=>{});};
  useEffect(()=>{
   const pop=()=>{const p=routes.includes(location.pathname)?location.pathname:'/';pendingScene.current=location.hash.slice(1);if(p===path){if(pendingScene.current)scrollScene(pendingScene.current);return;}transition(p,p==='/'?originRect.current:null,'pop');};
-  const key=(e)=>{if(e.defaultPrevented||e.target.closest?.('input,select,textarea,[contenteditable],dialog[open]'))return;if(e.key==='Escape'){exit();return;}if(!present||e.metaKey||e.ctrlKey||e.altKey)return;
+  const key=(e)=>{if(filmOpen)return;if(e.defaultPrevented||e.target.closest?.('input,select,textarea,[contenteditable],dialog[open]'))return;if(e.key==='Escape'){exit();return;}if(!present||e.metaKey||e.ctrlKey||e.altKey)return;
     const k=e.key.toLowerCase();if(e.target.closest?.('button,a,video')&&k===' ')return;
     if(k==='arrowright'||k==='arrowleft'){e.preventDefault();move(k==='arrowright'?1:-1);}
     if(k==='f')fullscreen();
@@ -160,15 +162,16 @@ function App(){
     if(k===' '){e.preventDefault();const film=document.querySelector('.module video');if(film&&film.getBoundingClientRect().top<innerHeight)film.paused?film.play().catch(()=>{}):film.pause();else advance();}
   };
   addEventListener('popstate',pop);addEventListener('keydown',key);return()=>{removeEventListener('popstate',pop);removeEventListener('keydown',key);};
- },[path,present,orbit,config,revision]);
+ },[path,present,orbit,config,revision,filmOpen]);
  useEffect(()=>{document.title=labels[routes.indexOf(path)]+' — CHUN HING PARTY BOX';},[path]);
- return <div className={['app',present?'present':'',paused?'pitch-paused':'',embed?'embed':'',path!=='/'?'inner':''].join(' ')}>
+ return <div className={['app',present?'present':'',paused?'pitch-paused':'',embed?'embed':'',path!=='/'?'inner':'',filmOpen?'film-playing':''].join(' ')}>
  <header className="site-bar"><a href={internal('/')} onClick={e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();if(path!=='/')exit();else window.scrollTo({top:0,behavior:'smooth'});}} className="brand"><Dots/><span>CHUN HING<span className="brand-sub">PARTY BOX.</span></span></a><div>{(path!=='/'||embed)&&<button onClick={exit}>EXIT ↖</button>}<button aria-pressed={present} className="mode" onClick={()=>setPresent(x=>!x)}>{present?'EXPLORE':'PRESENT'} <span>↗</span></button></div></header>
- <div ref={home} hidden={path!=='/'}><Home key={'home'+revision} go={go} active={path==='/'} config={config} orbit={orbit} setOrbit={setOrbit}/></div>
+ <div ref={home} hidden={path!=='/'}><Home key={'home'+revision} go={go} active={path==='/'&&!filmOpen} onWatch={()=>campaignFilm.current.play()} config={config} orbit={orbit} setOrbit={setOrbit}/></div>
  {path!=='/'&&<Suspense fallback={<main className="loading">CHUN HING <Dots/></main>}><Modules key={path+revision} path={path} config={config} go={go} present={present} onReady={moduleReady}/></Suspense>}
  {present&&<nav className="pitch-nav" aria-label="Presentation">{routes.map((p,i)=><button aria-current={path===p?'page':undefined} aria-label={labels[i]} key={p} onClick={()=>{if(p==='/')scroll.current=0;transition(p);if(p==='/')window.scrollTo({top:0,behavior:'instant'});}}>{String(i+1).padStart(2,'0')} <span>{labels[i]}</span></button>)}<button onClick={fullscreen} aria-label="Fullscreen">⛶</button>
  <label className="pitch-scenes"><span>場景</span><select aria-label="簡報場景" value={activeScene} onChange={e=>jumpScene(e.target.value.replace(/^brief-/,''))}><option value="" disabled>選擇場景</option><optgroup label="演講重點">{pitchBrief.map(id=><option key={'brief-'+id} value={'brief-'+id}>{sceneIds.find(([key])=>key===id)[1]}</option>)}</optgroup>{Object.entries(scenes).map(([route,items])=><optgroup label={labels[routes.indexOf(route)]} key={route}>{items.map(([id,title])=><option value={id} key={id}>{title}</option>)}</optgroup>)}</select></label>
  <button onClick={pause} aria-label="暫停或繼續動畫" aria-pressed={paused}>{paused?'▶':'Ⅱ'}</button><button onClick={previous} aria-label="上一步">←</button><button onClick={replay} aria-label="重播場景">↺</button><button onClick={advance} aria-label="下一步">→</button></nav>}
+ <CampaignFilm ref={campaignFilm} prepare={path==='/'||present} onActive={setFilmOpen}/>
  <div ref={cloak} className="transition" aria-hidden="true"/>
  </div>;
 }

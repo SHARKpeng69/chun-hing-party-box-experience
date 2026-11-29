@@ -11,4 +11,6 @@ All production assets are served from `public/`; no temporary URLs or local abso
 - `media/reference/nike.svg`, `mastercard.svg`: editorial brand references; trademarks belong to their owners. Attribution in THIRD_PARTY_NOTICES.md.
 - Original project renders/brand mark remain project-supplied. Project/site use is authorized by the user’s publication request; third-party branding is not licensed for unrelated reuse.
 
-No full engineering report, cost workbook, personal files, secrets, API credentials or test model is included. Official product GLB and campaign film are not configured; production uses renders. Existing Lanyard source is retained as an optional future interaction, while THE TAG defaults solely to the approved closeup.
+No full engineering report, cost workbook, personal files, secrets, API credentials or test model is included. Official product GLB is not configured; production uses renders. Existing Lanyard source is retained as an optional future interaction, while THE TAG defaults solely to the approved closeup.
+
+- `media/campaign-film-v1.mp4`: user-supplied campaign film, existing 1920×1080 H.264/AAC Fast Start web conversion. Original variable frame timing and AAC audio retained. 14,257,147 bytes. Full Blob prefetch after hero/load; original supplied MOV remains in private storage.
