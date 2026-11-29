@@ -14,7 +14,7 @@
 
 - `modelUrl` 指向正式 GLB／GLTF。原始檔另行保存。GLTF 的相對貼圖和 buffer 須保持目錄結構。跨域資產需 CORS。Draco 與 Meshopt 解碼已配置。用 `modelYawDegrees` 校正正面朝向。首次接入後應重新檢查中心點、材質、包裝文字及所有視口。
 - `campaignFilmUrl` 使用可由瀏覽器解碼的版本，例如 H.264/AAC MP4。填寫後顯示原生播放器及重播按鈕。播放器由觀眾開始播放。
-- `tagArtworkUrl` 使用確認的吊牌正面圖稿。THE TAG 預設使用使用者提供的最新產品特寫；此設定保留給其他品牌應用示範。
+- `tagArtworkUrl` 使用確認的吊牌正面圖稿。THE TAG 預設使用使用者提供的最新完整16:9 Tag主視覺；此設定保留給其他品牌應用示範。
 - `plannerUrl` 使用正式 AI Party Planner 網址。空白時只顯示其規劃狀態。
 - GLB 未設定或載入失敗時，首頁使用現有產品效果圖。未提供零件模型或實際開箱序列時，開箱使用 REV 02 的可逆六步和三層滾動展示。程式不產生替代箱體模型。
 

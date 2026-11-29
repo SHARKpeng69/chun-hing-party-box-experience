@@ -9,3 +9,5 @@ The public REV 02 PDF contains only source pages 3 and 5–11. Internal cost/BOM
 Final screenshots and deployment verification are delivered alongside the repository and release tag. Official product GLB remains unconfigured; existing product renders are retained.
 
 Final local desktop results: both supplied visuals passed aspect-ratio/contain, complete image bounds, brand switching and presentation toolbar clearance at 1920×1080, 1440×900 and 1280×720. Source/history scan found no high-confidence API/token/private-key pattern. Internal PDF pages were removed rather than published. All remaining final source files were scanned for local absolute paths.
+
+Anonymous hosted browser verification passed: all six routes and direct refresh return 200 without account cookies, Present/Exit work, and the actual local Business Pitch copy can embed the public HTTPS site and receive scoped Exit. Final tag revision retains the complete supplied 16:9 composition and tighter heading spacing.

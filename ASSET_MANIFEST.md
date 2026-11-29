@@ -3,7 +3,7 @@
 All production assets are served from `public/`; no temporary URLs or local absolute paths are required.
 
 - `media/reference/bc-green-bag-final.webp`: user-supplied white-background green bag packaging reference. Original design and hand action retained; no generation or crop. Editorial brand study, not a store photograph or partnership.
-- `media/reference/tag-final.webp`: faithful format conversion of user-supplied latest HEIC product-design closeup. Default THE TAG visual; no replacement design or synthetic model.
+- `media/reference/tag-presentation-final.webp`: faithful format conversion of the user-supplied complete 16:9 presentation visual (no content reconstructed or cropped). Default THE TAG visual; no replacement design or synthetic model.
 - `media/cutouts/`: alpha WebP product cutouts derived from the project’s supplied concept renders, including the real meatball source supplied by the user. Canvas samples its actual alpha silhouette. Dry kit omits the cold food module.
 - `media/scenes/`: generated product-use, retail, pickup and material concept visuals based on the supplied packaging. These are concept illustrations, not physical validation or documentary photography. Retail freezer foods and ambient display cases are separated; indoor family scene uses electric cooking.
 - `media/engineering/`: presentation design diagrams already used in the website, marked as concept/development work, not approved manufacturing tooling.

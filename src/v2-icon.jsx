@@ -373,12 +373,11 @@ function PaperTag({ art }) {
 function TagScene() {
   return (
     <section id="icon-tag" data-scene className="v2-section v2-tag">
-      <Heading kicker="MATERIAL / PAPER" title="THE TAG." sub="A SMALL DETAIL. A DISTINCTIVE IDENTITY." />
+      <Heading kicker="MATERIAL / PAPER" title="THE TAG." />
       <p className="tag-subtitle">小小吊牌，延伸品牌識別。</p>
       <div className="v2-tag-display tag-final-photo">
-        <Picture id="reference/tag-final" alt="最新 CHUN HING SOCIAL SERIES 001 吊牌：黑卡與磨砂半透明覆層、四個白色圓點、黑色掛繩及右下十字，掛在銀色 PARTY BOX 提手旁" loading="eager" />
+        <Picture id="reference/tag-presentation-final" alt="最新 CHUN HING SOCIAL SERIES 001 吊牌：黑卡與磨砂半透明覆層、四個白色圓點、黑色掛繩及右下十字，掛在銀色 PARTY BOX 提手旁" loading="eager" />
       </div>
-      <div className="v2-meta"><span>CHUN HING / SOCIAL SERIES</span><span>001 / 產品設計特寫</span></div>
     </section>
   );
 }

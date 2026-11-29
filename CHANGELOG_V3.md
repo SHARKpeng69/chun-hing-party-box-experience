@@ -23,3 +23,5 @@ No payment system, new site framework, replacement brand logo or speculative pro
 ## v3.0-final-presentation
 
 Replaced B&C with the supplied full white-background packaging reference and THE TAG with the supplied final product closeup. Removed the retired storefront credit. Default tag no longer shows the old schematic; the Lanyard implementation remains archived in source. Public Appendix is restricted to eight visual pages; the full internal report and previous history remain private. HTTPS embedding uses a scoped parent origin from explicit configuration or the embedding referrer. Public archive begins from the reviewed final snapshot.
+
+Final tag layout revision: use the supplied complete 16:9 visual unchanged, remove the separate English subtitle, move Chinese directly beneath the heading and tighten section spacing. No new image/model generation.

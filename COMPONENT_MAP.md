@@ -27,4 +27,4 @@ React Bits licensed files follow the included upstream licence. No Pro component
 
 ## Final visual update
 
-B&C uses the supplied full white-background bag reference in a contain layout. THE TAG uses the approved product closeup by default. The archived Lanyard implementation remains available in source, but its old schematic is not shown on THE TAG. Presentation routing, Canvas circle/cube morph and other modules remain intact.
+B&C uses the supplied full white-background bag reference in a contain layout. THE TAG uses the approved complete 16:9 presentation visual by default. The archived Lanyard implementation remains available in source, but its old schematic is not shown on THE TAG. Presentation routing, Canvas circle/cube morph and other modules remain intact.
