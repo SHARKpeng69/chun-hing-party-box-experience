@@ -1,0 +1,24 @@
+{
+  "name": "chun-hing-party-box-experience",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "node tests/browser.mjs",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "devDependencies": {
+    "playwright": "^1.65.1"
+  },
+  "dependencies": {
+    "gsap": "3.13.0",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "three": "0.181.1",
+    "vite": "7.2.2"
+  }
+}
