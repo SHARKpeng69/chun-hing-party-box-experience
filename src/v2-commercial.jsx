@@ -19,6 +19,28 @@ const channels = [
     ["規劃聚會", "推薦食品組合", "連接購買渠道"],
   ],
 ];
+// Verified against https://www.tpch.com.hk/branch/list on 2026-11-30.
+const stores = [
+  {name: "大埔老店", area: "TAI PO", address: "大埔墟鄉事會街47號地舖", transit: "港鐵大埔墟站 A2 出口", hours: "08:00–19:00", phone: "6876 0566"},
+  {name: "天后分店", area: "TIN HAU", address: "天后琉璃街13–17號南景樓大廈地下A舖", transit: "港鐵天后站 A1 出口", hours: "11:00–21:00", phone: "6850 7738"},
+  {name: "黃大仙分店", area: "WONG TAI SIN", address: "黃大仙中心南館G13A舖", transit: "港鐵黃大仙站 D3 出口", hours: "10:00–20:00", phone: "6065 7100"},
+  {name: "樂富分店", area: "LOK FU", address: "樂富廣場A區3樓3132A號舖", transit: "港鐵樂富站 A1 出口", hours: "10:00–20:00", phone: "6876 7966"},
+  {name: "元朗分店", area: "YUEN LONG", address: "元朗同樂街11號地下B舖", transit: "", hours: "09:00–19:00", phone: "6876 8733"},
+];
+function RetailNetwork({image}) {
+  return <div className="retail-network">
+    <div className="retail-handoff">{image ? <img src={image} alt="門店交付 PARTY BOX 的擬議自取場景"/> : <Picture id="scenes/pickup" alt="門店交付 PARTY BOX 的擬議自取場景"/>}</div>
+    <div className="retail-directory">
+      <header><p className="kicker">CHUN HING / RETAIL NETWORK</p><h2>FIND US.</h2><p>全港五間門店。</p></header>
+      <div className="retail-stores">{stores.map((store,n) => <a key={store.area} href={"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(store.name + " 大埔振興 香港 " + store.address)} target="_blank" rel="noopener noreferrer" aria-label={"在 Google Maps 查看" + store.name} style={{"--store-index":n}}>
+        <div className="retail-store-name"><span>0{n+1}</span><div><b>{store.name}</b><small>{store.area}</small></div></div>
+        <div className="retail-store-address"><p>{store.address}</p><small>{store.hours}{store.transit && " · " + store.transit}</small></div>
+        <span className="retail-map-arrow" aria-hidden="true">↗</span>
+      </a>)}</div>
+      <footer className="retail-note"><b>EXISTING RETAIL NETWORK.</b><p>運用現有門店，延伸聚會消費場景。</p><small>PARTY BOX 為產品概念，門店供應安排有待確認。</small><a href="https://www.tpch.com.hk/branch/list" target="_blank" rel="noopener noreferrer">官方門店資料 ↗</a></footer>
+    </div>
+  </div>;
+}
 function Channels({ config }) {
   const root = useRef(null),
     [i, setI] = useState(0);
@@ -29,7 +51,7 @@ function Channels({ config }) {
       id="get-channels"
       data-scene
       ref={root}
-      className="v2-section v2-channels"
+      className={"v2-section v2-channels" + (i === 1 ? " in-store-active" : "")}
     >
       <p className="kicker">GET IT / PROPOSED SALES CHANNELS</p>
       <h1 tabIndex={-1}>
@@ -70,8 +92,8 @@ function Channels({ config }) {
           ) : (
             <p>正式 Party Planner 連結待確認。</p>
           ))}
-        {i === 1 && !config.channelReferenceUrls?.[i] && <Picture id="scenes/pickup" alt="門店交付 PARTY BOX 的擬議自取場景" />}
-        {config.channelReferenceUrls?.[i] && (
+        {i === 1 && <RetailNetwork image={config.channelReferenceUrls?.[i]}/>}
+        {i !== 1 && config.channelReferenceUrls?.[i] && (
           <img
             src={config.channelReferenceUrls[i]}
             alt={name + " 參考畫面"}
@@ -282,7 +304,7 @@ function Assembly({ present }) {
 const combinations = [
   ["beef", "BEEF BALL", "振興牛肉丸"],
   ["squid", "CUTTLEFISH BALL", "振興墨魚丸"],
-  ["chicken", "CHICKEN SKEWER", "FUTURE OPTION / 擬議合作"],
+  ["cheese-sausage", "CHICKEN SAUSAGE", "流心芝士雞肉腸"],
   [null, "SEASONAL MIX", "FUTURE OPTION / 季節組合"],
 ];
 function Benefits() {

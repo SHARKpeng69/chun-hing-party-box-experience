@@ -21,9 +21,9 @@ const stages = [
   ["exploded", "THREE LAYERS.", "密封食品與爐具燃料分隔。"],
 ];
 const foods = [
-  ["beef", "牛肉丸串", "BEEF BALL SKEWERS / 振興牛肉丸，每袋四串。"],
-  ["squid", "墨魚丸串", "CUTTLEFISH BALL SKEWERS / 規格及標籤待實物驗證。"],
-  ["chicken", "合作雞肉串", "CHICKEN SKEWERS / 擬議合作產品，供應商待確認。"],
+  ["beef", "金牌牛肉丸串", "GOLD MEDAL BEEF BALL SKEWERS / 金牌牛肉丸，每袋四串。"],
+  ["squid", "金牌墨魚丸串", "GOLD MEDAL CUTTLEFISH BALL SKEWERS / 金牌墨魚丸，每袋四串。"],
+  ["cheese-sausage", "流心芝士雞肉腸", "CHEESE-FILLED CHICKEN SAUSAGES / 流心芝士雞肉腸。"],
 ];
 const drawings = [
   ["orthographic", "外箱三視圖"],

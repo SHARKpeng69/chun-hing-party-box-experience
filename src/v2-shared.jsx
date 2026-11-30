@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-const cutouts = new Set(["closed", "reveal", "food", "support", "grill", "exploded", "beef", "squid", "chicken", "meatball", "dry-kit"]);
+const cutouts = new Set(["closed", "reveal", "food", "support", "grill", "exploded", "beef", "squid", "chicken", "cheese-sausage", "meatball", "dry-kit"]);
 export const img = (id) => "/media/" + (cutouts.has(id) ? "cutouts/" : "") + id + ".webp";
 export const reduced = () =>
   matchMedia("(prefers-reduced-motion: reduce)").matches;

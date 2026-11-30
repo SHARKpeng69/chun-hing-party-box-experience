@@ -14,3 +14,5 @@ All production assets are served from `public/`; no temporary URLs or local abso
 No full engineering report, cost workbook, personal files, secrets, API credentials or test model is included. Official product GLB is not configured; production uses renders. Existing Lanyard source is retained as an optional future interaction, while THE TAG defaults solely to the approved closeup.
 
 - `media/campaign-film-v1.mp4`: user-supplied campaign film, existing 1920×1080 H.264/AAC Fast Start web conversion. Original variable frame timing and AAC audio retained. 14,257,147 bytes. Full Blob prefetch after hero/load; original supplied MOV remains in private storage.
+
+- `media/cutouts/cheese-sausage.webp`: transparent-background edit of the user-supplied rose-gold sausage packaging image, used for 流心芝士雞肉腸 in UNBOX IT and GET IT inventory choices.
