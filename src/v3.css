@@ -172,3 +172,7 @@
  .present .in-store-active .channel-options button { min-height: 56px; }
  .present .in-store-active .retail-stores > a { padding-block: 2px; }
 }
+.present .retail-note { padding-bottom: 0; }
+@media (max-height: 780px) and (min-width: 1000px) {
+ .present .retail-handoff img { max-height: 300px; }
+}
