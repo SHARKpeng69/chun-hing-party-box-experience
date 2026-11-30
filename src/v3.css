@@ -176,3 +176,15 @@
 @media (max-height: 780px) and (min-width: 1000px) {
  .present .retail-handoff img { max-height: 300px; }
 }
+
+.street-campaign { position: relative; height: calc(100svh - 66px); width: 100%; overflow: hidden; isolation: isolate; background: #0b0c0c; color: #fff; }
+.present .street-campaign { height: calc(100svh - 116px); }
+.street-campaign-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; }
+.street-campaign::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg,#0005 0%,#0001 28%,transparent 40%); z-index: 0; pointer-events: none; }
+.street-campaign-copy { position: absolute; left: 4.5%; top: 31%; width: 31%; z-index: 1; }
+.street-campaign-copy .kicker { font-size: clamp(9px,.7vw,13px); letter-spacing: .13em; }
+.street-campaign-copy h2 { font-size: clamp(44px,4.35vw,88px); line-height: .94; letter-spacing: -.065em; font-weight: 900; margin: 20px 0 24px; }
+.street-campaign-line { display: block; color: inherit; white-space: nowrap; }
+.street-campaign-description > p { font-size: clamp(17px,1.4vw,26px); font-weight: 700; line-height: 1.4; margin: 0 0 12px; }
+.street-campaign-description small { display: block; font-size: clamp(10px,.8vw,15px); line-height: 1.6; color: #efefef; }
+.street-campaign-note { position: absolute; bottom: 24px; left: 4.5%; font-size: clamp(8px,.55vw,11px); letter-spacing: .12em; color: #eee; z-index: 1; }

@@ -16,3 +16,5 @@ No full engineering report, cost workbook, personal files, secrets, API credenti
 - `media/campaign-film-v1.mp4`: user-supplied campaign film, existing 1920×1080 H.264/AAC Fast Start web conversion. Original variable frame timing and AAC audio retained. 14,257,147 bytes. Full Blob prefetch after hero/load; original supplied MOV remains in private storage.
 
 - `media/cutouts/cheese-sausage.webp`: transparent-background edit of the user-supplied rose-gold sausage packaging image, used for 流心芝士雞肉腸 in UNBOX IT and GET IT inventory choices.
+
+- `media/scenes/beyond-the-shelf.png`: original user-supplied 16:9 street campaign PNG, copied without alteration. Brand concept visual in THE ICON, between retail shelf comparison and material study.

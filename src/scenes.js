@@ -3,6 +3,7 @@ export const scenes = {
     ["icon-symbol", "四圓演化"],
     ["icon-references", "品牌案例"],
     ["icon-silver", "銀色陳列"],
+    ["icon-street", "BEYOND THE SHELF / 街頭品牌傳播"],
     ["icon-colour", "玫瑰金對比"],
     ["icon-tag", "紙質吊牌"],
     ["icon-system", "跨媒介識別"],
@@ -26,6 +27,6 @@ export const scenes = {
   ],
 };
 export const pitchBrief = [
-  "icon-symbol", "icon-references", "icon-silver", "icon-colour", "icon-tag",
+  "icon-symbol", "icon-references", "icon-silver", "icon-street", "icon-colour", "icon-tag",
   "unbox-engineering", "get-channels", "get-assembly", "get-pilot",
 ];

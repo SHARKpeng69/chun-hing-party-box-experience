@@ -1,4 +1,5 @@
 import React, { lazy, Suspense, useEffect, useRef, useState } from "react";
+import gsap from "gsap";
 import { drawCube } from "./symbol-cube.js";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import GlareHover from "./vendor/GlareHover.jsx";
@@ -299,6 +300,28 @@ function References({ present, art }) {
     </section>
   );
 }
+function StreetCampaign({ present }) {
+  const root = useRef(null);
+  useEffect(() => {
+    if (present || reduced()) return;
+    const context = gsap.context(() => {
+      const timeline = gsap.timeline({scrollTrigger: {trigger: root.current, start: "top 75%", toggleActions: "play none none none"}});
+      timeline.fromTo(".street-campaign-image", {scale: 1.025}, {scale: 1, duration: 1.4, ease: "power2.out"}, 0)
+        .fromTo(".street-campaign-line", {opacity: 0, y: 18}, {opacity: 1, y: 0, stagger: .12, duration: .65, ease: "power2.out"}, .1)
+        .fromTo(".street-campaign-description", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: .5}, .5);
+    }, root);
+    return () => context.revert();
+  }, [present]);
+  return <section id="icon-street" data-scene ref={root} className="street-campaign" aria-labelledby="street-campaign-title">
+    <img className="street-campaign-image" src="/media/scenes/beyond-the-shelf.png" alt="手提銀色 PARTY BOX 行走街頭的品牌概念視覺，右上為振興招牌" loading="lazy"/>
+    <div className="street-campaign-copy">
+      <p className="kicker">CHUN HING / SOCIAL SERIES 001</p>
+      <h2 id="street-campaign-title"><span className="street-campaign-line">BEYOND</span><span className="street-campaign-line">THE SHELF.</span></h2>
+      <div className="street-campaign-description"><p>從貨架，到街頭。</p><small>讓每一次攜帶，都成為一次品牌曝光的機會。</small></div>
+    </div>
+    <small className="street-campaign-note">CAMPAIGN CONCEPT / 品牌概念視覺</small>
+  </section>;
+}
 function Silver({ present }) {
   const root = useRef(null), [i, select] = useStage(root, 2, present);
   return <section id="icon-silver" data-scene ref={root} className="v2-track v2-silver">
@@ -462,6 +485,7 @@ export default function Icon({ config, present }) {
       <Symbol present={present} />
       <References present={present} art={config.bcReferenceUrl} />
       <Silver present={present} art={config.shelfReferenceUrl} />
+      <StreetCampaign present={present} />
       <Colour present={present} />
       <TagScene art={config.tagArtworkUrl} />
       <System config={config} present={present} />
