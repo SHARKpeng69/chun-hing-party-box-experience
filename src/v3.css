@@ -159,3 +159,16 @@
  .retail-stores > a { padding: 6px 0; }
  .retail-note { padding-top: 8px; }
 }
+.retail-stores > a { padding-block: 9px; }
+@media (max-height: 780px) and (min-width: 1000px) {
+ .retail-stores > a { padding-block: 4px; }
+ .retail-directory header h2 { margin-block: 3px; }
+ .retail-directory header > p:last-child { margin-block: 4px 6px; }
+ .retail-note { padding-top: 6px; }
+}
+@media (max-height: 780px) and (min-width: 1000px) {
+ .present .in-store-active.v2-section { padding-top: 12px; }
+ .present .in-store-active h1 { font-size: 32px; }
+ .present .in-store-active .channel-options button { min-height: 56px; }
+ .present .in-store-active .retail-stores > a { padding-block: 2px; }
+}
